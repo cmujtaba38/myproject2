@@ -3,6 +3,7 @@ import 'package:myproject1/auth/auth_service.dart';
 import 'package:myproject1/auth/forgot_pass.dart';
 import 'package:myproject1/auth/mycustomfields.dart';
 import 'package:myproject1/auth/sign_up_scren.dart';
+import 'package:myproject1/screens/home_page.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -133,9 +134,11 @@ class _LoginScreenState extends State<LoginScreen> {
                            emailController.clear();
                            passwordController.clear();
                            ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text("Login Successful"))
+                            SnackBar(content: Text("Login Successful"),),
                            );
                          },);
+                         Navigator.push(
+                          context, MaterialPageRoute(builder: (context) => HomePage()));
                     },
                     child: Text("Login",
                       style: TextStyle(fontSize: 18, color: Colors.white),
